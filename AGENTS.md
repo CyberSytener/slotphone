@@ -2,6 +2,7 @@
 
 ## Source of truth
 - Read README.md, docs/GAME-DESIGN.md and docs/ART-DIRECTION.md before implementation.
+- Before architecture or implementation work, read docs/ARCHITECTURE.md and linked contracts/validation/implementation plan. These are proposals, not automatic approval of engine, balance or candidate code.
 - Pocket Beasts is the active theme; older robot-maid concepts and alternative themes are historical references.
 - User-approved decisions are binding; research and design hypotheses are not.
 - Do not silently turn a proposed balance value or feature into an approved requirement.

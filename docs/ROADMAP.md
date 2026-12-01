@@ -10,3 +10,6 @@ Pocket Beasts is the selected creative direction. See [Mini-GDD v0.2](GAME-DESIG
 6. **Expansion:** consider Nudge, skills, formations, synergies and new chapters only after core validation.
 
 Acceptance before expansion: no invalid hero summons, negative currency, duplicate payouts, deadlock or lost persistent progress; readable UI on narrow phones; seeded tests reproducible. Engine choice and milestones remain subject to approval.
+
+## Technical plan (proposed)
+See [ARCHITECTURE.md](ARCHITECTURE.md), [domain contracts](architecture/DOMAIN-CONTRACTS.md), [validation protocol](architecture/VALIDATION.md), and [implementation plan](architecture/IMPLEMENTATION-PLAN.md). Begin with M0 engine selection and M1 headless slot kernel, not full production UI. This is a proposed refinement; no code or tests have yet been implemented by this documentation change.

@@ -8,6 +8,8 @@ Core loop: select owned heroes → spin → deploy → automatic combat → earn
 
 - [AGENTS.md](AGENTS.md): development and approval rules.
 - [docs/GAME-DESIGN.md](docs/GAME-DESIGN.md): approved direction and proposed mechanics.
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): proposed offline mobile architecture, domain contracts and validation plan.
+- [docs/architecture/IMPLEMENTATION-PLAN.md](docs/architecture/IMPLEMENTATION-PLAN.md): staged Codex implementation tasks.
 - [docs/ROADMAP.md](docs/ROADMAP.md): prototype milestones.
 - [docs/ECONOMY.md](docs/ECONOMY.md): economy hypotheses.
 - [docs/ART-DIRECTION.md](docs/ART-DIRECTION.md): visual direction.
