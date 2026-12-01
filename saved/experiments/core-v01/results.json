@@ -1,0 +1,297 @@
+{
+  "runtime": "JS tool runtime; Node CLI not yet verified",
+  "test": {
+    "results": [
+      {
+        "id": "S01-line-0",
+        "pass": true
+      },
+      {
+        "id": "S01-line-1",
+        "pass": true
+      },
+      {
+        "id": "S01-line-2",
+        "pass": true
+      },
+      {
+        "id": "S01-line-3",
+        "pass": true
+      },
+      {
+        "id": "S01-line-4",
+        "pass": true
+      },
+      {
+        "id": "S01-line-5",
+        "pass": true
+      },
+      {
+        "id": "S01-line-6",
+        "pass": true
+      },
+      {
+        "id": "S01-line-7",
+        "pass": true
+      },
+      {
+        "id": "S02-all-nine",
+        "pass": true
+      },
+      {
+        "id": "S02-overlap",
+        "pass": true
+      },
+      {
+        "id": "S03-no-match",
+        "pass": true
+      },
+      {
+        "id": "S04-rng-golden",
+        "pass": true
+      },
+      {
+        "id": "S04-replay",
+        "pass": true
+      },
+      {
+        "id": "S04-resume",
+        "pass": true
+      },
+      {
+        "id": "S04-order-invariance",
+        "pass": true
+      },
+      {
+        "id": "S05-unowned",
+        "pass": true
+      },
+      {
+        "id": "S05-duplicate",
+        "pass": true
+      },
+      {
+        "id": "S05-invalid-size",
+        "pass": true
+      },
+      {
+        "id": "S05-invalid-level-weight",
+        "pass": true
+      },
+      {
+        "id": "S05-snapshot",
+        "pass": true
+      },
+      {
+        "id": "S05-no-foreign-symbols",
+        "pass": true
+      },
+      {
+        "id": "S05-invalid-catalog",
+        "pass": true
+      },
+      {
+        "id": "S07-three-raw-misses",
+        "pass": true
+      },
+      {
+        "id": "S07-disabled",
+        "pass": true
+      },
+      {
+        "id": "S07-natural-hit",
+        "pass": true
+      },
+      {
+        "id": "PURE-input-unchanged",
+        "pass": true
+      },
+      {
+        "id": "RNG-invalid",
+        "pass": true
+      },
+      {
+        "id": "RNG-weighted",
+        "pass": true
+      },
+      {
+        "id": "MATH-N3-exact",
+        "pass": true
+      }
+    ],
+    "fixtures": [
+      [
+        "c",
+        "c",
+        "c",
+        "b",
+        "a",
+        "a",
+        "b",
+        "a",
+        "a"
+      ],
+      [
+        "c",
+        "b",
+        "b",
+        "a",
+        "a",
+        "a",
+        "b",
+        "a",
+        "a"
+      ],
+      [
+        "c",
+        "b",
+        "b",
+        "b",
+        "a",
+        "a",
+        "a",
+        "a",
+        "a"
+      ],
+      [
+        "b",
+        "c",
+        "b",
+        "b",
+        "a",
+        "a",
+        "b",
+        "a",
+        "a"
+      ],
+      [
+        "c",
+        "a",
+        "b",
+        "b",
+        "a",
+        "a",
+        "b",
+        "a",
+        "a"
+      ],
+      [
+        "c",
+        "b",
+        "a",
+        "b",
+        "a",
+        "a",
+        "b",
+        "a",
+        "a"
+      ],
+      [
+        "a",
+        "b",
+        "b",
+        "b",
+        "a",
+        "a",
+        "b",
+        "a",
+        "a"
+      ],
+      [
+        "a",
+        "a",
+        "b",
+        "a",
+        "b",
+        "a",
+        "b",
+        "a",
+        "a"
+      ]
+    ],
+    "pitySeed": 24,
+    "counts": [
+      7302,
+      8472,
+      3036,
+      648,
+      150,
+      48,
+      24,
+      0,
+      3
+    ],
+    "total": 19683,
+    "passed": 29
+  },
+  "stats": [
+    {
+      "n": 3,
+      "total": 19683,
+      "counts": [
+        7302,
+        8472,
+        3036,
+        648,
+        150,
+        48,
+        24,
+        0,
+        3
+      ],
+      "p_match": 0.6290199664685261,
+      "expected_lines": 0.8888888888888888
+    },
+    {
+      "n": 4,
+      "total": 262144,
+      "counts": [
+        154632,
+        87912,
+        16488,
+        2496,
+        444,
+        120,
+        48,
+        0,
+        4
+      ],
+      "p_match": 0.410125732421875,
+      "expected_lines": 0.5
+    },
+    {
+      "n": 5,
+      "total": 1953125,
+      "counts": [
+        1403540,
+        484000,
+        57480,
+        6800,
+        980,
+        240,
+        80,
+        0,
+        5
+      ],
+      "p_match": 0.28138752,
+      "expected_lines": 0.32
+    },
+    {
+      "n": 6,
+      "total": 10077696,
+      "counts": [
+        8031480,
+        1873500,
+        155220,
+        15120,
+        1830,
+        420,
+        120,
+        0,
+        6
+      ],
+      "p_match": 0.20304402911141595,
+      "expected_lines": 0.2222222222222222
+    }
+  ]
+}
