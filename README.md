@@ -4,6 +4,18 @@ Mobile-first cute fantasy animal collection autobattler with slot-based hero dep
 
 Core loop: select owned heroes → spin → deploy → automatic combat → earn credits → upgrade and unlock heroes.
 
+## Play the experimental preview (Windows)
+
+1. Clone or download and extract the complete repository.
+2. Double-click **[PLAY-PREVIEW.bat](PLAY-PREVIEW.bat)** in the root.
+3. Keep the launcher window open while playing. It opens Whispering Grove v3 in your default browser via a local-only server if Python 3 is available. No npm install or Godot required.
+
+Alternative: `python saved/experiments/core-v01/launch-preview.py`, then open http://127.0.0.1:8000/preview-grove-v3.html. Without Python, open [preview-grove-v3.html](saved/experiments/core-v01/preview-grove-v3.html) locally; browser file:// storage may be restricted. If port 8000 is busy, close the previous server or use --port 8001 (different save origin).
+
+The preview is a test candidate, not a production build or an EXE. All SVG enemy/environment assets are checked in. Hero PNGs remain optional from the separate M5 archive; without them the preview uses placeholders. Browser saves are origin-specific (127.0.0.1, localhost, different ports, and file:// are separate). Use one tab.
+
+Launcher validation: Python HTTP server tested on Linux with temporary fixture HTML/SVG files, including missing entry and occupied port. Windows batch execution and graphical browser playtest are not yet verified.
+
 ## Repository layout
 
 - [AGENTS.md](AGENTS.md): development and approval rules.
