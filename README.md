@@ -1,6 +1,6 @@
-# Slotphone
+# Pocket Beasts (Slotphone)
 
-Mobile-first anime robot-maid collection autobattler with slot-based hero deployment.
+Mobile-first cute fantasy animal collection autobattler with slot-based hero deployment. Pocket Beasts is the selected working direction; Slotphone remains the repository name. See the [Mini-GDD v0.2](docs/GAME-DESIGN.md).
 
 Core loop: select owned heroes → spin → deploy → automatic combat → earn credits → upgrade and unlock heroes.
 

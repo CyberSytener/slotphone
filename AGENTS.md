@@ -1,7 +1,8 @@
 # Agent instructions — Slotphone
 
 ## Source of truth
-- Read README.md and docs/GAME-DESIGN.md before implementation.
+- Read README.md, docs/GAME-DESIGN.md and docs/ART-DIRECTION.md before implementation.
+- Pocket Beasts is the active theme; older robot-maid concepts and alternative themes are historical references.
 - User-approved decisions are binding; research and design hypotheses are not.
 - Do not silently turn a proposed balance value or feature into an approved requirement.
 - Do not modify unrelated systems or add dependencies without a concrete reason.
@@ -17,7 +18,7 @@
 - Never commit credentials, private keys, private datasets or unlicensed assets. This repository is currently public.
 
 ## Gameplay constraints
-- Portrait mobile game: tap/spin deploys owned robot-maid heroes; deployed units attack automatically.
+- Portrait mobile game: tap/spin deploys owned animal heroes; deployed units attack automatically.
 - Only owned heroes are eligible for normal summons. Persistent upgrades use earned in-game currency. Unlocking new heroes or reaching power milestones opens new content.
 - Distinguish persistent player state from temporary combat state.
 - No cash wagering or paid randomized spins in the initial design.
