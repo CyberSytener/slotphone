@@ -1,0 +1,97 @@
+{
+  "runtime": "JS tool runtime, executed exact M1/M2 sources fetched from GitHub; memory storage fault injection",
+  "results": [
+    {
+      "id": "E01-initial-no-credit",
+      "pass": true
+    },
+    {
+      "id": "E01-unlock-insufficient-after-clear",
+      "pass": true
+    },
+    {
+      "id": "E02-active-run-blocks-purchase",
+      "pass": true
+    },
+    {
+      "id": "E02-unlock-does-not-change-roster",
+      "pass": true
+    },
+    {
+      "id": "E02-explicit-roster-and-gates",
+      "pass": true
+    },
+    {
+      "id": "E03-battle-preserves-ownership",
+      "pass": true
+    },
+    {
+      "id": "E04-first-clear-once",
+      "pass": true
+    },
+    {
+      "id": "E04-ack-and-replay",
+      "pass": true
+    },
+    {
+      "id": "E04-old-run-id",
+      "pass": true
+    },
+    {
+      "id": "M3-upgrade-affects-stats",
+      "pass": true
+    },
+    {
+      "id": "P01-spin-reopen-no-reroll",
+      "pass": true
+    },
+    {
+      "id": "P02-corrupt-primary-explicit-backup",
+      "pass": true
+    },
+    {
+      "id": "P02-both-corrupt-and-schema",
+      "pass": true
+    },
+    {
+      "id": "P02-write-fail-before-primary",
+      "pass": true
+    },
+    {
+      "id": "P02-write-fail-after-primary",
+      "pass": true
+    },
+    {
+      "id": "P02-checksum",
+      "pass": true
+    },
+    {
+      "id": "P03-pause-on-reopen",
+      "pass": true
+    },
+    {
+      "id": "P04-content-mismatch-visible",
+      "pass": true
+    },
+    {
+      "id": "M3-persistent-full-cycle",
+      "pass": true
+    }
+  ],
+  "passed": 19,
+  "fixture": {
+    "first_win_credits": 175,
+    "repeat_total_credits": 325
+  },
+  "node_adapter": {
+    "runtime": "Node 22.16.0 Linux",
+    "assertions": 8,
+    "passed": 8,
+    "local_sha256": [
+      "2679cf2aa1dbc57471765bb0ab24c258eb38d0c0ff87857d2c20f8501a1c34be",
+      "32c5b1432be3a5988a82bf0f049ab31fb89cc4897ad15518de8584c0ba3bc337"
+    ],
+    "published_source_sha256": null
+  },
+  "disk_integration": "test authored, not executed against assembled Git checkout; network blocked"
+}
