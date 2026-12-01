@@ -4,7 +4,21 @@ Mobile-first cute fantasy animal collection autobattler with slot-based hero dep
 
 Core loop: select owned heroes → spin → deploy → automatic combat → earn credits → upgrade and unlock heroes.
 
-## Play the experimental preview (Windows)
+## Stage 1 — Place and verify the candidate artwork
+
+The M5 package `pocket_beasts_m5_assets.zip` is supplied separately in chat; its 22 PNG files are not yet in GitHub. Download it to your local repository root, then run:
+
+```sh
+python place-preview-assets.py --archive pocket_beasts_m5_assets.zip
+python place-preview-assets.py --check
+git add -- saved/experiments/core-v01/preview-assets/
+git commit -m "art: place verified M5 candidate assets"
+git push origin main
+```
+
+Do not run the game until placement is checked. The script checks the exact archive SHA-256, all 22 RGBA PNG hashes and dimensions, and the manifest; it refuses to overwrite different existing files. It does not launch the game or commit/push. Tested on Linux: real archive placement, verification, repeat placement, corrupt local file rejection, refusal to overwrite, and invalid archive rejection. Windows execution remains untested. Candidate files remain isolated in saved/; production approval is separate. Do not commit the ZIP itself. Confirm the remote contains 22 PNGs and manifest.json before proceeding.
+
+## Stage 2 — Play the experimental preview (Windows)
 
 1. Clone or download and extract the complete repository.
 2. Double-click **[PLAY-PREVIEW.bat](PLAY-PREVIEW.bat)** in the root.
