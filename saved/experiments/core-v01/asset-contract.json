@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "status": "candidate_only",
+  "manifest_sha256": "e5dc1783d9070d964a0eb0b24e1aa7a91065c91edb8574003023754b5c61823f",
+  "files": [
+    {
+      "path": "heroes/capybara_paladin/battle.png",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "heroes/capybara_paladin/portrait.png",
+      "width": 256,
+      "height": 320
+    },
+    {
+      "path": "heroes/capybara_paladin/reel.png",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "path": "heroes/turtle_guardian/battle.png",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "heroes/turtle_guardian/portrait.png",
+      "width": 256,
+      "height": 320
+    },
+    {
+      "path": "heroes/turtle_guardian/reel.png",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "path": "heroes/duck_mage/battle.png",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "heroes/duck_mage/portrait.png",
+      "width": 256,
+      "height": 320
+    },
+    {
+      "path": "heroes/duck_mage/reel.png",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "path": "heroes/fox_assassin/battle.png",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "heroes/fox_assassin/portrait.png",
+      "width": 256,
+      "height": 320
+    },
+    {
+      "path": "heroes/fox_assassin/reel.png",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "path": "heroes/owl_engineer/battle.png",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "heroes/owl_engineer/portrait.png",
+      "width": 256,
+      "height": 320
+    },
+    {
+      "path": "heroes/owl_engineer/reel.png",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "path": "heroes/hamster_berserker/battle.png",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "heroes/hamster_berserker/portrait.png",
+      "width": 256,
+      "height": 320
+    },
+    {
+      "path": "heroes/hamster_berserker/reel.png",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "path": "frames/common.png",
+      "width": 320,
+      "height": 480
+    },
+    {
+      "path": "frames/rare.png",
+      "width": 320,
+      "height": 480
+    },
+    {
+      "path": "frames/epic.png",
+      "width": 320,
+      "height": 480
+    },
+    {
+      "path": "frames/legendary.png",
+      "width": 320,
+      "height": 480
+    }
+  ]
+}

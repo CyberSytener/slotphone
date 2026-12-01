@@ -1,0 +1,9 @@
+# M5 — candidate art integration
+
+Isolated browser experiment, not production promotion. M4 preview.html and all domain modules remain unchanged. New preview-art.html loads local candidate sprites through stable hero IDs and falls back to original emoji placeholders on missing images. Portrait, reel and battle representations are separate. Four rarity frames supplied in the package, not assigned to heroes: rarity mechanics remain unapproved. Earlier rejected enemies/props not imported; enemy and forest remain placeholders. Static art only.
+
+Extract pocket_beasts_m5_assets.zip at repository root. Contains saved/experiments/core-v01/preview-assets/ with 22 PNGs and manifest.json. Binary upload pending (connector cannot transfer local PNG bytes); commit contains integration code and exact asset contract, not PNG files.
+
+Run node saved/experiments/core-v01/validate-preview-assets.mjs, then python -m http.server 8000 from repo root. Open http://localhost:8000/saved/experiments/core-v01/preview-art.html. Use one tab. Art preview shares original browser save prefix. Rebuild via node saved/experiments/core-v01/build-art-preview.mjs after rebuilding M4.
+
+QA: 22 local RGBA files decoded with Pillow and checked for dimensions, transparent pixels, hashes and pivot bounds. Hero art from v0.1 except duck/hamster v0.2; portraits/reels derived by crop/resize, not new illustrations. Canvas foot anchors standardized, visual proportions differ. Exact Git M4 HTML transformed, embedded script parsed, six view/integration checks passed against actual domain in JS runtime. Fixed array map callback index accidentally passed as art kind. Node validator authored but not executed against Git checkout. Actual assembled game with PNGs not yet run in browser. No animation, actual target device QA, boss integration or production Godot export. No changes to game/ or assets/.
