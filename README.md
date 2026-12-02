@@ -22,7 +22,7 @@ Do not run the game until placement is checked. The script checks the exact arch
 
 1. Clone or download and extract the complete repository.
 2. Double-click **[PLAY-PREVIEW.bat](PLAY-PREVIEW.bat)** in the root.
-3. Keep the launcher window open while playing. It opens Whispering Grove v3 in your default browser via a local-only server if Python 3 is available. No npm install or Godot required.
+3. Keep the launcher window open while playing. With Node.js installed, it assembles the browser slice, then opens it via a local server using Python 3. Without Node.js it opens the earlier Grove v3 candidate. No npm install or Godot required.
 
 Alternative: `python saved/experiments/core-v01/launch-preview.py`, then open http://127.0.0.1:8000/preview-grove-v3.html. Without Python, open [preview-grove-v3.html](saved/experiments/core-v01/preview-grove-v3.html) locally; browser file:// storage may be restricted. If port 8000 is busy, close the previous server or use --port 8001 (different save origin).
 
@@ -46,3 +46,14 @@ Launcher validation: Python HTTP server tested on Linux with temporary fixture H
 - [saved/](saved/): unapproved files, concepts, drafts and experiments; never automatically imported into production.
 
 Status: pre-production. Engine and numerical balance are not finalized.
+
+## Изолированная браузерная сборка
+
+Из корня репозитория выполните:
+
+```sh
+node saved/experiments/core-v01/build-slice.mjs <новая-папка>
+python <новая-папка>/launch-preview.py --port 0
+```
+
+Сборка упаковывает существующий Grove v3, локальный запуск, существующий PNG со значками ролей и используемые SVG. При отсутствии пакета M5 интерфейс показывает заглушки. Если пакет установлен, сборка проверяет его по контракту до копирования. Баланс и технология остаются экспериментальными. [Список графики](saved/experiments/core-v01/ART-BACKLOG.md).

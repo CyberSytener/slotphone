@@ -1,5 +1,5 @@
 import {readFileSync} from 'node:fs';
-const html=readFileSync(new URL('preview-grove-v3.html',import.meta.url),'utf8');const script=html.slice(html.indexOf("<script>")+8,html.lastIndexOf("</script>"));const api=new Function(script.replace("createPreview(progression,fixtureContent).mount(document,window);","return {progression,combat,createPreview,fixtureContent};"))();
+const html=readFileSync(process.argv[2] ?? new URL('preview-grove-v3.html',import.meta.url),'utf8');const script=html.slice(html.indexOf("<script>")+8,html.lastIndexOf("</script>"));const api=new Function(script.replace("createPreview(progression,fixtureContent).mount(document,window);","return {progression,combat,createPreview,fixtureContent};"))();
 function checks(api){
  const app=api.createPreview(api.progression,api.fixtureContent),p=api.progression,c=api.combat,cat=app.cat;
  const results=[],rows=[],assert=(ok,msg)=>{if(!ok)throw Error(msg);};
