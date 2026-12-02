@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><title>Pocket Beasts — Whispering Grove v3</title><style>*{box-sizing:border-box} :root{color-scheme:dark;--ink:#f4e8ca;--muted:#aab69e;--bg:#131e1a;--panel:#23352b;--line:#496047;--gold:#e8bd67;--green:#476c4e}body{margin:0;background:#101814;color:var(--ink);font:15px/1.35 system-ui,-apple-system,sans-serif}button{font:inherit;color:inherit;min-height:44px;border:1px solid #587052;border-radius:10px;background:#304737;cursor:pointer;padding:9px 12px;touch-action:manipulation}button:disabled{opacity:.45;cursor:default}button:focus-visible{outline:3px solid #f3cc76;outline-offset:2px}button.primary{background:linear-gradient(#f1cb78,#c18d40);border-color:#ffdf94;color:#302414;font-weight:850;box-shadow:0 3px 0 #73532b}button.selected{border-color:#e8bd67;background:#49583b}#app{width:min(100%,460px);margin:auto;min-height:100svh;background:radial-gradient(ellipse at 50% 0%,#314839 0%,#17271f 44%,#131e1a 100%);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);position:relative;display:flex;flex-direction:column}header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid #43533c;min-height:60px}.brand{display:flex;align-items:center;gap:9px}.sigil{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--gold);border-radius:12px;background:#59633e;color:#f8da91;font-size:24px}.brand small{display:block;font-size:9px;letter-spacing:1.7px;color:#bcc5a7}.brand strong{display:block;font-size:18px;letter-spacing:-.5px}.money{white-space:nowrap;background:#17291f;border:1px solid #526444;border-radius:20px;padding:7px 11px;color:#f4cf7f}.screen{padding:14px;flex:1}.eyebrow{font-size:10px;letter-spacing:1.6px;font-weight:800;color:#c5b781;margin:0 0 4px}h1,h2,h3,p{margin:0}h1{font-size:29px;line-height:1.1;margin-bottom:12px;letter-spacing:-.7px}h2{font-size:19px;line-height:1.15}h3{font-size:14px}small,p{color:var(--muted)}.roster-strip{display:flex;align-items:center;gap:7px;padding:9px;background:#1a2c22;border:1px solid var(--line);border-radius:12px;margin-bottom:12px}.roster-strip>span:last-child:not(.token){margin-left:4px;font-size:12px}.token{display:grid;place-items:center;aspect-ratio:1;width:42px;border-radius:10px;border:2px solid #cba764;background:radial-gradient(circle at 40% 25%,#ffffff28,transparent 65%),var(--token);font-size:26px;box-shadow:inset 0 -3px 0 #0003;flex:none}.stage{overflow:hidden;border:1px solid #5a7150;background:#23372a;border-radius:14px;margin:0 0 13px}.stage-art{height:94px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 20%,#ddca81,#71935b 45%,#314d34 80%);font-size:56px}.deep .stage-art{background:radial-gradient(ellipse at 50% 20%,#a5a5c7,#4d577a 45%,#263632 80%)}.stage-info{padding:10px 12px;display:grid;gap:5px}.stage-info p{font-size:12px}.stage-info small{font-size:10px;letter-spacing:1px;color:var(--gold)}nav{position:sticky;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:9px;background:#182a20;border-top:1px solid #4b6146;padding:9px 14px max(9px,env(safe-area-inset-bottom));z-index:5}.roster-editor p{font-size:12px;margin:4px 0 8px}.roster-editor .primary{width:100%}.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}.hero-card{padding:9px;background:#25392c;border:1px solid #4c6146;border-radius:12px;display:grid;gap:7px;min-width:0}.hero-card.locked{background:#24302a}.hero-head{display:flex;gap:6px;align-items:center;min-width:0}.hero-head small{font-size:10px}.hero-head .token{width:36px;font-size:22px}.hero-card button{font-size:12px;padding:5px;min-height:44px}.stats{display:flex;gap:8px;font-size:11px;color:#d8d4b3}.battle{display:flex;flex-direction:column;gap:7px;padding:10px 14px 14px}.battle-title{display:flex;justify-content:space-between;align-items:center;gap:5px}.battle-title button{font-size:12px;min-height:44px}.battle-stats{display:flex;justify-content:space-between;font-size:12px;color:#d8d4b3}.meter{height:8px;border-radius:8px;background:#111e17;overflow:hidden;border:1px solid #5e6648}.meter i{display:block;height:100%;background:#83b56a}.arena{height:clamp(174px,31svh,260px);min-height:174px;border:1px solid #667c50;border-radius:15px;position:relative;overflow:hidden;background:linear-gradient(#9cae76 0%,#5f8858 42%,#446644 100%);isolation:isolate}.forest-layer{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 10%,#edda8c66,transparent 55%),repeating-linear-gradient(77deg,#203b2b55 0 12px,transparent 12px 40px);z-index:-1}.trail{position:absolute;left:-15%;width:130%;height:44%;bottom:0;background:#b7a174;border-radius:60% 50% 0 0;opacity:.75;z-index:-1}.base{position:absolute;left:2%;top:28%;font-size:36px;filter:drop-shadow(0 3px 3px #24332699)}.unit{position:absolute;transform:translate(-50%,-50%);width:30px;text-align:center;font-size:25px;filter:drop-shadow(0 2px 2px #142a1a99)}.unit-hp{height:4px;border-radius:2px;background:#233222;border:1px solid #203323;overflow:hidden}.unit-hp i{display:block;height:100%;background:#c1e477}.foe .unit-hp i{background:#e68967}.pause-overlay{position:absolute;inset:0;display:grid;place-items:center;background:#14221cb0;font-size:25px;font-weight:bold}.arena-caption{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}.altar{background:#27372b;border:1px solid #77784d;border-radius:16px;padding:10px;box-shadow:inset 0 0 0 2px #192a20}.altar-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}.altar-head small{font-size:10px;letter-spacing:1px;color:#d8c794}.altar-head span{font-size:12px;color:#f1ce7f}.board{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;width:min(100%,228px);margin:auto}.cell{aspect-ratio:1.3;display:grid;place-items:center;background:#14231b;border:1px solid #52684a;border-radius:8px;min-width:0}.cell .token{width:min(100%,46px);font-size:27px}.cell.matched{border:2px solid #f4cd72;background:#4f5737;box-shadow:inset 0 0 10px #efc36444}.empty{font-size:22px;color:#58694b}.spin-note{font-size:11px;text-align:center;margin:6px 0;color:#dbd2ab;min-height:15px}.summon{width:100%;font-size:17px;min-height:49px;letter-spacing:.5px}.blocked{display:block;text-align:center;margin-top:8px;font-size:10px;min-height:13px}.subtle{border:0;background:transparent;color:#b6c0ab;font-size:12px;min-height:44px}.result{display:grid;place-content:center;text-align:center;gap:12px;min-height:500px}.result h1{margin:0}.result-emblem{font-size:64px;color:var(--gold)}.reward{padding:18px;border:1px solid #b69c63;border-radius:15px;background:#304331;display:grid;gap:7px}.reward strong{font-size:35px;color:var(--gold)}.result-stats{display:grid;gap:5px;font-size:13px;color:#c6d1b9}.result-stats span{display:flex;justify-content:space-between}.notice{display:none;position:fixed;bottom:75px;left:50%;transform:translateX(-50%);max-width:min(90%,400px);background:#101c16ee;border:1px solid #b69c63;border-radius:10px;padding:10px 13px;text-align:center;z-index:10;font-size:13px;pointer-events:none}.notice.show{display:block}.result p{max-width:310px}@media(max-width:370px){.screen{padding-left:10px;padding-right:10px}.hero-card{padding:7px}.hero-head .token{width:31px;font-size:19px}.hero-head h3{font-size:12px}.battle{gap:5px}.board{width:208px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.pb-art{display:block;object-fit:contain;width:100%;height:100%;pointer-events:none}.pb-art[hidden],.pb-fallback[hidden]{display:none!important}.token{overflow:hidden;position:relative}.portrait-token{width:54px!important;aspect-ratio:4/5!important;flex-shrink:0}.hero-card{min-width:0}.hero-head>div{min-width:0}.hero-head h3{overflow-wrap:anywhere}.unit:not(.foe){width:62px;z-index:1;transform:translate(-50%,-75%)}.unit:not(.foe) .unit-art{display:block;width:62px;height:62px}.unit:not(.foe) .unit-hp{width:31px;margin:0 auto}.cell .token{width:min(100%,57px);border:0;background:transparent;box-shadow:none}.cell.matched .token{filter:drop-shadow(0 1px 2px #161c1c)}.arena .base{z-index:0}@media(max-width:370px){.portrait-token{width:45px!important}.unit:not(.foe),.unit:not(.foe) .unit-art{width:53px}.unit:not(.foe) .unit-art{height:53px}.cell .token{width:min(100%,50px)}}
+
+/* Grove candidate: vector placeholders, separate terrain and enemies. */
+.arena{background:#52794c url("./grove-assets/environment/forest.svg") center/cover no-repeat}.forest-layer,.trail{display:none}.foe{width:37px;z-index:2}.foe .unit-art{display:block;width:37px;height:40px}.foe.thorn_slime,.foe.thorn_slime .unit-art{width:46px}.foe.mushroom_lord{width:90px;z-index:3;transform:translate(-50%,-80%)}.foe.mushroom_lord .unit-art{width:90px;height:96px}.boss-hud{background:#452c32;border:1px solid #916056;border-radius:9px;padding:6px 9px;font-size:11px}.boss-hud[hidden]{display:none}.boss-hud>div:first-child{display:flex;justify-content:space-between;gap:6px;margin-bottom:4px;color:#f3d4ba}.boss-hud .meter i{background:#d6705d}.boss-hud .meter{height:7px}.stage-art{background:#597b48 url("./grove-assets/environment/forest.svg") center 45%/cover no-repeat}.stage-art>span{filter:drop-shadow(0 2px 4px #233b22);opacity:.9}
+
+.stomp-zone{position:absolute;top:32%;height:67%;background:#f1774140;border:2px dashed #ffbe78;border-radius:45%;z-index:1;pointer-events:none}.boss-hud:has(+.arena .stomp-zone){border-color:#ffbe78}
+#slot-skills{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:8px}#slot-skills button{font-size:11px;padding:5px 8px}.cell{min-height:50px;padding:2px;align-content:center}.cell:disabled{opacity:1}</style></head><body><main id="app"><p>Загрузка Pocket Beasts…</p></main><noscript>Для игры нужен JavaScript.</noscript><script>
+// Engine-neutral reference only; no production import.
+function createKernel(){
+  const PAYLINES=Object.freeze([[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]].map(Object.freeze));
+  const RNG_VERSION="xorshift32-nonzero-v1";
+  const MAX=0xffffffff;
+  const validInt=(x,min,max)=>Number.isSafeInteger(x)&&x>=min&&x<=max;
+  const validId=x=>typeof x==="string"&&/^[a-z][a-z0-9_]*$/.test(x)&&!["constructor","prototype","__proto__"].includes(x);
+  function requireThat(ok,reason){if(!ok)throw new Error(reason);}
+  function catalogFrom(rows){
+    requireThat(Array.isArray(rows)&&rows.length>0,"INVALID_CATALOG");
+    const catalog=Object.create(null);
+    for(const row of rows){
+      requireThat(row&&validId(row.id)&&!Object.hasOwn(catalog,row.id),"INVALID_OR_DUPLICATE_ID");
+      requireThat(validId(row.role)&&validInt(row.level_cap,1,10000),"INVALID_HERO_DEF");
+      catalog[row.id]=Object.freeze({id:row.id,role:row.role,level_cap:row.level_cap});
+    }
+    return Object.freeze(catalog);
+  }
+  function freezeRoster(catalog,owned,ids,weights={},size=3){
+    requireThat(validInt(size,3,6)&&Array.isArray(ids)&&ids.length===size&&new Set(ids).size===size,"INVALID_ROSTER_SIZE_OR_DUPLICATE");
+    const roster=ids.map(id=>{
+      requireThat(validId(id)&&Object.hasOwn(catalog,id)&&Object.hasOwn(owned,id),"HERO_NOT_OWNED_OR_UNKNOWN");
+      requireThat(validInt(owned[id],1,catalog[id].level_cap),"INVALID_LEVEL");
+      const weight=Object.hasOwn(weights,id)?weights[id]:1;
+      requireThat(validInt(weight,1,1000000),"INVALID_WEIGHT");
+      return Object.freeze({hero_id:id,level:owned[id],weight});
+    });
+    return Object.freeze(roster.sort((a,b)=>a.hero_id<b.hero_id?-1:a.hero_id>b.hero_id?1:0));
+  }
+  function nextU32(state){
+    requireThat(validInt(state,1,MAX),"INVALID_RNG_STATE");
+    let x=state>>>0; x^=x<<13; x^=x>>>17; x^=x<<5;
+    return x>>>0;
+  }
+  function bounded(state,n){
+    requireThat(validInt(n,1,MAX),"INVALID_BOUND");
+    const limit=MAX-MAX%n;
+    do {state=nextU32(state);} while(state-1>=limit);
+    return {value:(state-1)%n,state};
+  }
+  function choose(roster,state){
+    const total=roster.reduce((s,x)=>s+x.weight,0);
+    const draw=bounded(state,total);
+    let r=draw.value;
+    for(const x of roster){if(r<x.weight)return {hero_id:x.hero_id,state:draw.state};r-=x.weight;}
+    throw new Error("UNREACHABLE_WEIGHT");
+  }
+  function evaluate(board){
+    requireThat(Array.isArray(board)&&board.length===9&&board.every(validId),"INVALID_BOARD");
+    const lines=[];
+    for(let i=0;i<PAYLINES.length;i++){
+      const cells=PAYLINES[i],id=board[cells[0]];
+      if(cells.every(c=>board[c]===id))lines.push(Object.freeze({line_id:i,hero_id:id,cells}));
+    }
+    return Object.freeze(lines);
+  }
+  function validateFrozenRoster(roster){
+    requireThat(Array.isArray(roster)&&validInt(roster.length,3,6),"INVALID_ROSTER");
+    let previous="";
+    for(const r of roster){
+      requireThat(r&&validId(r.hero_id)&&r.hero_id>previous&&validInt(r.level,1,10000)&&validInt(r.weight,1,1000000),"INVALID_FROZEN_ROSTER");
+      previous=r.hero_id;
+    }
+  }
+  function spin(roster,state,options={}){
+    validateFrozenRoster(roster);
+    requireThat(state&&state.rng_version===RNG_VERSION&&validInt(state.rng_state_slot,1,MAX)&&validInt(state.miss_streak,0,MAX-1),"INVALID_SLOT_STATE");
+    const threshold=Object.hasOwn(options,"pity_after_misses")?options.pity_after_misses:2;
+    requireThat(threshold===null||validInt(threshold,0,MAX-1),"INVALID_PITY_THRESHOLD");
+    let rng=state.rng_state_slot;
+    const board=[];
+    for(let i=0;i<9;i++){const d=choose(roster,rng);board.push(d.hero_id);rng=d.state;}
+    const raw_board=Object.freeze(board.slice());
+    let matches=evaluate(board),pity_applied=false;
+    if(!matches.length&&threshold!==null&&state.miss_streak>=threshold){
+      const hero=choose(roster,rng);rng=hero.state;
+      const line=bounded(rng,PAYLINES.length);rng=line.state;
+      for(const cell of PAYLINES[line.value])board[cell]=hero.hero_id;
+      matches=evaluate(board);pity_applied=true;
+    }
+    return Object.freeze({raw_board,board:Object.freeze(board),paylines:matches,pity_applied,next_state:Object.freeze({rng_version:RNG_VERSION,rng_state_slot:rng,miss_streak:matches.length?0:state.miss_streak+1})});
+  }
+  function initialState(seed){requireThat(validInt(seed,1,MAX),"INVALID_SEED");return Object.freeze({rng_version:RNG_VERSION,rng_state_slot:seed,miss_streak:0});}
+  return Object.freeze({PAYLINES,RNG_VERSION,catalogFrom,freezeRoster,nextU32,bounded,evaluate,spin,initialState});
+}
+const kernel=createKernel();
+
+function createClassSlots(k){
+ const classes=Object.freeze(["warrior","archer","cavalry","mage","spearman","healer"]);
+ const skills=Object.freeze(["center_swap","reroll_cell","rotate_row","lock_cell"]);
+ const integer=(v,min,max)=>Number.isSafeInteger(v)&&v>=min&&v<=max;
+ const require=(x,m)=>{if(!x)throw Error(m)};
+ const frozen=x=>{if(x&&typeof x==="object"&&!Object.isFrozen(x)){Object.values(x).forEach(frozen);Object.freeze(x)}return x};
+ function matches(b,n=6){require(Array.isArray(b)&&b.length===9&&b.every(x=>classes.includes(x))&&(n===6||n===8),"BOARD");return k.evaluate(b).filter(x=>x.line_id<n).map(x=>({line_id:x.line_id,class_id:x.hero_id,cells:[...x.cells]}))}
+ function init(seed,o={}){
+  const lines=o.lines??6,pity=o.pity_after_misses??null,remaining=o.spins??20,weights={},charges={};
+  require((lines===6||lines===8)&&(pity===null||integer(pity,1,1000))&&integer(remaining,1,1000000),"RULES");
+  for(const id of classes){weights[id]=o.weights?.[id]??1;require(integer(weights[id],1,1000000),"WEIGHT")}
+  for(const id of skills){charges[id]=o.charges?.[id]??(id==="center_swap"?1:0);require(integer(charges[id],0,1000),"CHARGES")}
+  return frozen({version:1,rules:{lines,pity,weights},charges,remaining,rng:k.initialState(seed).rng_state_slot,revision:0,spin_id:0,misses:0,pending:null,next_lock:null});
+ }
+ function draw(rng,w){const d=k.bounded(rng,classes.reduce((s,c)=>s+w[c],0));let x=d.value;for(const id of classes){if(x<w[id])return {id,rng:d.state};x-=w[id]}throw Error("DRAW")}
+ function guard(s,rev){require(s?.version===1&&s.revision===rev,"STALE")}
+ function spin(s,rev){
+  guard(s,rev);require(!s.pending&&s.remaining>0,"SPIN_BLOCKED");
+  let rng=s.rng;const b=[];for(let i=0;i<9;i++){const d=draw(rng,s.rules.weights);rng=d.rng;b.push(d.id)}
+  if(s.next_lock)b[s.next_lock.cell]=s.next_lock.class_id;
+  const raw_board=[...b];let pity_applied=false;
+  if(s.rules.pity!==null&&s.misses>=s.rules.pity&&!matches(b,s.rules.lines).length){
+   const d=draw(rng,s.rules.weights);rng=d.rng;
+   const lines=k.PAYLINES.slice(0,s.rules.lines).filter(l=>!s.next_lock||!l.includes(s.next_lock.cell)||d.id===s.next_lock.class_id);
+   const p=k.bounded(rng,lines.length);rng=p.state;for(const i of lines[p.value])b[i]=d.id;pity_applied=true;
+  }
+  return frozen({...s,rng,revision:rev+1,spin_id:s.spin_id+1,remaining:s.remaining-1,next_lock:null,pending:{id:s.spin_id+1,raw_board,board:b,pity_applied,edits:[]}});
+ }
+ function apply(s,rev,id,a){
+  guard(s,rev);require(s.pending?.id===id,"NO_PENDING");require(skills.includes(a?.skill)&&s.charges[a.skill]>0,"SKILL_UNAVAILABLE");
+  const b=[...s.pending.board],c=a.cell;let rng=s.rng,next_lock=s.next_lock;const skill=a.skill;
+  if(skill==="center_swap"){require(integer(c,0,8)&&c!==4&&b[c]!==b[4],"SWAP");[b[c],b[4]]=[b[4],b[c]]}
+  if(skill==="reroll_cell"){require(integer(c,0,8),"CELL");const d=draw(rng,s.rules.weights);rng=d.rng;b[c]=d.id}
+  if(skill==="rotate_row"){require(integer(a.row,0,2)&&[1,-1].includes(a.direction),"ROW");const j=3*a.row,old=b.slice(j,j+3);require(new Set(old).size>1,"NO_EFFECT");for(let i=0;i<3;i++)b[j+(i+a.direction+3)%3]=old[i]}
+  if(skill==="lock_cell"){require(integer(c,0,8)&&s.remaining>0&&!next_lock,"LOCK");next_lock={cell:c,class_id:b[c]}}
+  const edit=skill==="rotate_row"?{skill,row:a.row,direction:a.direction}:{skill,cell:c};
+  return frozen({...s,rng,next_lock,revision:rev+1,charges:{...s.charges,[skill]:s.charges[skill]-1},pending:{...s.pending,board:b,edits:[...s.pending.edits,edit]}});
+ }
+ function settle(s,rev,id){guard(s,rev);require(s.pending?.id===id,"NO_PENDING");const summons=matches(s.pending.board,s.rules.lines).map(l=>({...l,summon_id:`${id}:${l.line_id}`}));return frozen({state:{...s,revision:rev+1,pending:null,misses:summons.length?0:s.misses+1},result:{spin_id:id,...s.pending,summons}})}
+ return frozen({classes,skills,init,matches,spin,apply,settle});
+}
+const classSlots=createClassSlots(kernel);
+
+const classToHero=Object.freeze({warrior:"capybara_paladin",archer:"fox_assassin",cavalry:"hamster_berserker",mage:"duck_mage",spearman:"turtle_guardian",healer:"owl_engineer"});
+
+// M2 reference; isolated from production.
+
+function createCombat(kernel){
+  const clone=x=>JSON.parse(JSON.stringify(x));
+  function freeze(x){if(x&&typeof x==="object"&&!Object.isFrozen(x)){for(const v of Object.values(x))freeze(v);Object.freeze(x);}return x;}
+  const int=(x,min,max)=>Number.isSafeInteger(x)&&x>=min&&x<=max;
+  const need=(ok,msg)=>{if(!ok)throw new Error(msg);};
+  const defaults=freeze({id:"combat_candidate_v01",tick_rate:20,capacity:6,queue_capacity:8,spin_cost_milli:1000,energy_cap_milli:5000,start_energy_milli:3000,recovery_interval_ticks:100,recovery_milli:1000,pity_after_misses:2,max_wave_ticks:2400,arena_length:1000,base_hp:100,first_clear_bonus:0});
+  function validateRules(r){
+    for(const k of ["tick_rate","capacity","spin_cost_milli","energy_cap_milli","recovery_interval_ticks","recovery_milli","max_wave_ticks","arena_length","base_hp"])need(int(r[k],1,1000000),"INVALID_RULE_"+k);
+    need(int(r.queue_capacity,8,10000)&&int(r.start_energy_milli,0,r.energy_cap_milli)&&r.spin_cost_milli<=r.energy_cap_milli,"INVALID_RESOURCE_RULES");
+    need(r.pity_after_misses===null||int(r.pity_after_misses,0,1000000),"INVALID_PITY");
+    need(int(r.first_clear_bonus,0,1000000),"INVALID_BONUS");
+  }
+  function validateDef(d,enemy=false){
+    need(d&&typeof d.id==="string"&&/^[a-z][a-z0-9_]*$/.test(d.id),"INVALID_DEF_ID");
+    for(const k of ["hp","period_ticks"])need(int(d[k],1,1000000),"INVALID_"+k);
+    for(const k of ["attack","range","speed"])need(int(d[k],0,1000000),"INVALID_"+k);
+    if(enemy)for(const k of ["base_damage","kill_energy_milli"])need(int(d[k],0,1000000),"INVALID_"+k);
+    if(d.stomp){need(enemy&&d.boss===true,"STOMP_REQUIRES_BOSS");for(const k of ["radius","damage","windup","period","trigger_range"])need(int(d.stomp[k],1,1000000),"INVALID_STOMP_"+k);need(d.stomp.period>d.stomp.windup,"INVALID_STOMP_PERIOD");}
+  }
+  const active=s=>s.units.filter(u=>u.team==="hero").length;
+  function makeEmitter(s,events,seq){return (type,payload={})=>{events.push({event_id:s.run_id+":"+s.next_event_id++,run_id:s.run_id,tick:s.tick,seq,type,payload:clone(payload)});};}
+  function createRun({run_id,seed,heroes,enemies,owned,roster_ids,weights={},waves,rules={},credits=0,first_clear=true}){
+    need(typeof run_id==="string"&&/^[a-zA-Z0-9_-]{1,80}$/.test(run_id),"INVALID_RUN_ID");
+    const r={...defaults,...rules};validateRules(r);
+    need(int(credits,0,Number.MAX_SAFE_INTEGER-1000000000),"INVALID_CREDITS");
+    const catalog=kernel.catalogFrom(heroes);
+    const roster=kernel.freezeRoster(catalog,owned,roster_ids,weights,roster_ids.length);
+    const hero_defs={},enemy_defs={};
+    for(const h of heroes){validateDef(h);hero_defs[h.id]=clone(h);}
+    for(const e of enemies){validateDef(e,true);need(!Object.hasOwn(enemy_defs,e.id)&&!["constructor","prototype","__proto__"].includes(e.id),"DUP_ENEMY");enemy_defs[e.id]=clone(e);}
+    need(Array.isArray(waves)&&waves.length>0&&waves.length<=100,"INVALID_WAVES");
+    const schedule=waves.map(w=>{
+      need(int(w.reward,0,1000000)&&Array.isArray(w.spawns)&&w.spawns.length>0&&w.spawns.length<=10000,"INVALID_WAVE");
+      const spawns=w.spawns.map((p,i)=>{need(Object.hasOwn(enemy_defs,p.enemy_id)&&int(p.at,1,r.max_wave_ticks),"INVALID_SPAWN");return {...p,order:i};}).sort((a,b)=>a.at-b.at||a.order-b.order);
+      return {reward:w.reward,spawns};
+    });
+    const s={schema_version:1,run_id,status:"running",revision:0,last_command_seq:0,processed_ids:[],rules:r,roster:clone(roster),hero_defs,enemy_defs,waves:schedule,first_clear:Boolean(first_clear),slot:clone(kernel.initialState(seed)),class_slot:classSlots.init(seed,{spins:10000,charges:{center_swap:3,rotate_row:2,lock_cell:2}}),tick:0,wave_index:0,wave_tick:0,spawn_cursor:0,wave_kills:0,base_hp:r.base_hp,energy_milli:r.start_energy_milli,recovery_counter:0,next_unit_id:1,next_event_id:1,units:[],spawn_queue:[],last_spin:null,settled_wave_ids:[],credits,earned_credits:0,terminal_reason:null,metrics:{spins:0,matches:0,summons:0,expired:0,kills:0,leaks:0}};
+    const events=[],emit=makeEmitter(s,events,0);emit("RunStarted");emit("WaveStarted",{wave_index:0});check(s);
+    return freeze({state:s,events});
+  }
+  function spawn(s,team,id,source,emit){
+    const d=team==="hero"?s.hero_defs[id]:s.enemy_defs[id];
+    const u={instance_id:s.next_unit_id++,definition_id:id,team,hp:d.hp,max_hp:d.hp,x:team==="hero"?0:s.rules.arena_length,cooldown_ticks:0,temporary_rank:0,attack:d.attack,period_ticks:d.period_ticks,range:d.range,speed:d.speed,base_damage:d.base_damage??0,kill_energy_milli:d.kill_energy_milli??0,source:source??null,boss:d.boss===true,stomp:d.stomp??null,stomp_ready_tick:s.tick+(d.stomp?.period??0),stomp_due_tick:null,stomp_center:null};
+    // Permanent level is frozen for future stat tables; M2 uses level-1 fixture stats.
+    s.units.push(u);
+    if(team==="hero"){s.metrics.summons++;emit("SummonApplied",{...source,unit_id:u.instance_id,hero_id:id});}
+    else emit("EnemySpawned",{unit_id:u.instance_id,enemy_id:id});
+  }
+  function drain(s,emit){while(s.spawn_queue.length&&active(s)<s.rules.capacity){const q=s.spawn_queue.shift();spawn(s,"hero",q.hero_id,q,emit);}}
+  function gain(s,n,emit,reason){const prior=s.energy_milli;s.energy_milli=Math.min(s.rules.energy_cap_milli,prior+n);if(s.energy_milli!==prior)emit("EnergyRecovered",{amount:s.energy_milli-prior,reason});}
+  function end(s,emit,reason){
+    s.status="terminal";s.terminal_reason=reason;
+    if(s.spawn_queue.length){s.metrics.expired+=s.spawn_queue.length;emit("SummonsExpired",{requests:s.spawn_queue});s.spawn_queue=[];}
+    emit("RunEnded",{reason,earned_credits:s.earned_credits});
+  }
+  function check(s){
+    need(int(s.energy_milli,0,s.rules.energy_cap_milli)&&int(s.base_hp,0,s.rules.base_hp),"RESOURCE_INVARIANT");need(int(s.wave_kills,0,s.spawn_cursor),"WAVE_KILL_INVARIANT");
+    need(active(s)<=s.rules.capacity&&s.spawn_queue.length<=s.rules.queue_capacity,"CAPACITY_INVARIANT");
+    need(new Set(s.units.map(u=>u.instance_id)).size===s.units.length,"DUP_UNIT");
+    const allowed=new Set(s.roster.map(r=>r.hero_id));
+    need(s.units.every(u=>int(u.hp,1,u.max_hp)&&int(u.x,0,s.rules.arena_length)&&(u.team!=="hero"||allowed.has(u.definition_id))),"UNIT_INVARIANT");
+    need(s.spawn_queue.every(q=>allowed.has(q.hero_id))&&new Set(s.spawn_queue.map(q=>q.spin_id+":"+q.line_id)).size===s.spawn_queue.length,"QUEUE_INVARIANT");
+    need(s.metrics.matches===s.metrics.summons+s.spawn_queue.length+s.metrics.expired,"SUMMON_ACCOUNTING");
+    need(int(s.credits,0,Number.MAX_SAFE_INTEGER)&&int(s.earned_credits,0,s.credits)&&new Set(s.settled_wave_ids).size===s.settled_wave_ids.length,"REWARD_INVARIANT");
+  }
+  function simulateTick(s,emit){
+    s.tick++;s.wave_tick++;
+    if(++s.recovery_counter>=s.rules.recovery_interval_ticks){s.recovery_counter=0;gain(s,s.rules.recovery_milli,emit,"timer");}
+    drain(s,emit);
+    const w=s.waves[s.wave_index];
+    while(s.spawn_cursor<w.spawns.length&&w.spawns[s.spawn_cursor].at<=s.wave_tick){spawn(s,"enemy",w.spawns[s.spawn_cursor++].enemy_id,null,emit);}
+    const snapshot=s.units.map(u=>({...u})).sort((a,b)=>a.instance_id-b.instance_id);
+    const byId=new Map(s.units.map(u=>[u.instance_id,u])),damage=new Map(),attacks=[];
+    for(const u of snapshot){
+      const live=byId.get(u.instance_id);live.cooldown_ticks=Math.max(0,u.cooldown_ticks-1);
+      if(u.stomp){
+        if(u.stomp_due_tick!==null){
+          if(s.tick>=u.stomp_due_tick){
+            const targets=snapshot.filter(v=>v.team==="hero"&&Math.abs(v.x-u.stomp_center)<=u.stomp.radius);
+            for(const v of targets)damage.set(v.instance_id,(damage.get(v.instance_id)||0)+u.stomp.damage);
+            emit("BossStomp",{unit_id:u.instance_id,center:u.stomp_center,radius:u.stomp.radius,damage:u.stomp.damage,target_ids:targets.map(v=>v.instance_id)});
+            live.stomp_due_tick=null;live.stomp_center=null;live.stomp_ready_tick=s.tick+u.stomp.period;
+          }
+          continue;
+        }
+        if(s.tick>=u.stomp_ready_tick&&snapshot.some(v=>v.team==="hero"&&Math.abs(v.x-u.x)<=u.stomp.trigger_range)){
+          live.stomp_due_tick=s.tick+u.stomp.windup;live.stomp_center=u.x;
+          emit("BossStompWarning",{unit_id:u.instance_id,center:u.x,radius:u.stomp.radius,due_tick:live.stomp_due_tick});
+          continue;
+        }
+      }
+      // Nearest by distance then lower ID; snapshot prevents ordering bias.
+      let target=null,dist=Infinity;
+      for(const v of snapshot){if(v.team===u.team)continue;const d=Math.abs(v.x-u.x);if(d<dist){dist=d;target=v;}}
+      if(target&&dist<=u.range){if(live.cooldown_ticks===0){damage.set(target.instance_id,(damage.get(target.instance_id)||0)+u.attack);attacks.push({attacker_id:u.instance_id,target_id:target.instance_id,damage:u.attack});live.cooldown_ticks=u.period_ticks;}}
+      else if(target||u.team==="enemy"){const goal=target?target.x:0,step=Math.min(u.speed,Math.abs(goal-u.x));live.x=u.x+Math.sign(goal-u.x)*step;}
+    }
+    for(const att of attacks)emit("AttackResolved",att);
+    for(const [id,n] of damage){const u=byId.get(id);u.hp=Math.max(0,u.hp-n);}
+    const survivors=[];let bossLeaked=false;
+    for(const u of s.units){
+      if(u.hp===0){emit("UnitDied",{unit_id:u.instance_id,team:u.team});if(u.team==="enemy"){s.metrics.kills++;s.wave_kills++;gain(s,u.kill_energy_milli,emit,"kill");}}
+      else if(u.team==="enemy"&&u.x===0){s.metrics.leaks++;if(u.boss)bossLeaked=true;const amount=Math.min(s.base_hp,u.base_damage);s.base_hp-=amount;emit("BaseDamaged",{unit_id:u.instance_id,amount,base_hp:s.base_hp});}
+      else survivors.push(u);
+    }
+    s.units=survivors;
+    if(bossLeaked){end(s,emit,"boss_escaped");return;}if(s.base_hp===0){end(s,emit,"base_destroyed");return;}
+    if(s.spawn_cursor===w.spawns.length&&!s.units.some(u=>u.team==="enemy")){
+      const key=s.run_id+":"+s.wave_index;need(!s.settled_wave_ids.includes(key),"DUP_WAVE_REWARD");
+      const final=s.wave_index===s.waves.length-1;
+      // Kills alone earn the ordinary wave payout; leaks can still advance a wave.
+      need(int(s.wave_kills,0,w.spawns.length),"INVALID_WAVE_KILLS");
+      const reward=Math.floor(w.reward*s.wave_kills/w.spawns.length)+(final&&s.first_clear?s.rules.first_clear_bonus:0);
+      s.settled_wave_ids.push(key);s.earned_credits+=reward;s.credits+=reward;
+      emit("WaveSettled",{wave_index:s.wave_index,reward,credits:s.credits,kills:s.wave_kills,total:w.spawns.length});
+      if(final){end(s,emit,"victory");return;}
+      s.wave_index++;s.wave_tick=0;s.spawn_cursor=0;s.wave_kills=0;emit("WaveStarted",{wave_index:s.wave_index});
+    }else if(s.wave_tick>=s.rules.max_wave_ticks){end(s,emit,"timeout");return;}
+    drain(s,emit);
+  }
+  function dispatch(state,cmd){
+    const reject=reason=>({ok:false,reason,state,events:[]});
+    if(!cmd||typeof cmd.command_id!=="string"||cmd.command_id.length<1||cmd.command_id.length>128||cmd.run_id!==state.run_id)return reject("INVALID_COMMAND");
+    if(state.processed_ids.includes(cmd.command_id))return reject("ALREADY_PROCESSED");
+    if(cmd.expected_revision!==state.revision||cmd.seq!==state.last_command_seq+1)return reject("STALE_OR_OUT_OF_ORDER");
+    if(!["RequestSpin","EditSlot","ConfirmSlot","Tick","Pause","Resume","Abandon"].includes(cmd.type))return reject("UNKNOWN_COMMAND");
+    if(state.status==="terminal")return reject("FINISHED");
+    if(cmd.type==="Resume"?state.status!=="paused":cmd.type!=="Abandon"&&state.status!=="running")return reject("INVALID_PHASE");
+    const s=clone(state),events=[],emit=makeEmitter(s,events,cmd.seq);
+    if(cmd.type==="RequestSpin"){
+      if(s.class_slot.pending)return reject("PENDING_BOARD");
+      if(s.energy_milli<s.rules.spin_cost_milli)return reject("NO_ENERGY");
+      drain(s,emit);
+      if(s.rules.queue_capacity-s.spawn_queue.length<6)return reject("CAPACITY");
+      s.energy_milli-=s.rules.spin_cost_milli;s.metrics.spins++;
+      s.class_slot=classSlots.spin(s.class_slot,s.class_slot.revision);
+      emit("EnergyDebited",{amount:s.rules.spin_cost_milli,energy_after:s.energy_milli});
+      emit("BoardRevealed",{spin_id:s.class_slot.spin_id,board:s.class_slot.pending.board});
+    }else if(cmd.type==="EditSlot"){
+      if(!s.class_slot.pending)return reject("NO_PENDING");
+      try{s.class_slot=classSlots.apply(s.class_slot,s.class_slot.revision,s.class_slot.spin_id,cmd.payload.action);}
+      catch(e){return reject(e.message);}
+      emit("BoardEdited",{board:s.class_slot.pending.board});
+    }else if(cmd.type==="ConfirmSlot"){
+      if(!s.class_slot.pending)return reject("NO_PENDING");
+      const settled=classSlots.settle(s.class_slot,s.class_slot.revision,s.class_slot.spin_id);
+      const spin_id=s.run_id+":spin:"+settled.result.spin_id;
+      const paylines=settled.result.summons.map(l=>({...l,hero_id:classToHero[l.class_id]}));
+      if(paylines.some(l=>!s.roster.some(r=>r.hero_id===l.hero_id)))return reject("CLASS_NOT_OWNED");
+      if(s.rules.queue_capacity-s.spawn_queue.length<paylines.length)return reject("CAPACITY");
+      s.class_slot=settled.state;
+      s.last_spin={spin_id,board:settled.result.board,paylines,pity_applied:settled.result.pity_applied,energy_after:s.energy_milli};
+      emit("SpinResolved",s.last_spin);
+      for(const line of paylines){const q={spin_id,line_id:line.line_id,hero_id:line.hero_id};s.spawn_queue.push(q);s.metrics.matches++;emit("SummonQueued",q);}
+      drain(s,emit);
+    }else if(cmd.type==="Tick"){if(s.class_slot.pending)return reject("PENDING_BOARD");simulateTick(s,emit);}
+    else if(cmd.type==="Pause"){s.status="paused";emit("StateChanged",{status:s.status});}
+    else if(cmd.type==="Resume"){s.status="running";emit("StateChanged",{status:s.status});}
+    else end(s,emit,"abandoned");
+    s.revision++;s.last_command_seq=cmd.seq;s.processed_ids.push(cmd.command_id);
+    check(s);return freeze({ok:true,state:s,events});
+  }
+  function command(s,type,id=s.run_id+":cmd:"+(s.last_command_seq+1)){return {command_id:id,run_id:s.run_id,seq:s.last_command_seq+1,expected_revision:s.revision,type};}
+  return Object.freeze({defaults,createRun,dispatch,command,check});
+}
+const combat=createCombat(kernel);
+
+// M3 reference, no production import.
+
+
+function createProgression(kernel,combat){
+  const clone=x=>JSON.parse(JSON.stringify(x));
+  const freeze=x=>{if(x&&typeof x==="object"&&!Object.isFrozen(x)){for(const v of Object.values(x))freeze(v);Object.freeze(x);}return x;};
+  const need=(x,m)=>{if(!x)throw Error(m);};
+  const integer=(x,min=0,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(x)&&x>=min&&x<=max;
+  // Pure, portable corruption detection, not authentication. Hash exact JSON UTF-16 code units.
+  function checksum(str){let h=0xcbf29ce484222325n;for(let i=0;i<str.length;i++){h^=BigInt(str.charCodeAt(i));h=BigInt.asUintN(64,h*0x100000001b3n);}return h.toString(16).padStart(16,"0");}
+  function catalog(content){
+    const x=clone(content);
+    need(typeof x.version==="string"&&x.version.length>0,"CONTENT_VERSION");
+    const defs=kernel.catalogFrom(x.heroes);
+    for(const h of x.heroes){
+      need(integer(h.unlock_cost)&&Array.isArray(h.levels)&&h.levels.length===h.level_cap,"HERO_PRICE_OR_TABLE");
+      for(let i=0;i<h.levels.length;i++){const l=h.levels[i];need(integer(l.hp,1,1000000)&&integer(l.attack,0,1000000)&&(i===h.levels.length-1?l.upgrade_cost===null:integer(l.upgrade_cost,1)),"LEVEL_TABLE");}
+      for(const key of ["period_ticks","range","speed"])need(integer(h[key],key==="period_ticks"?1:0,1000000),"HERO_STAT");
+      need(Array.isArray(h.requires_stages),"HERO_GATE");
+    }
+    const stageIds=new Set();
+    for(const s of x.stages){need(typeof s.id==="string"&&/^[a-z][a-z0-9_]*$/.test(s.id)&&!stageIds.has(s.id),"STAGE_ID");stageIds.add(s.id);need(integer(s.min_power)&&Array.isArray(s.requires_heroes)&&Array.isArray(s.requires_stages)&&integer(s.first_clear_bonus,0,1000000),"STAGE_GATE");}
+    for(const s of x.stages){need(s.requires_heroes.every(id=>Object.hasOwn(defs,id))&&s.requires_stages.every(id=>stageIds.has(id)&&id!==s.id),"UNKNOWN_GATE");}
+    for(const h of x.heroes)need(h.requires_stages.every(id=>stageIds.has(id)),"UNKNOWN_HERO_GATE");
+    need(Array.isArray(x.starter_ids)&&x.starter_ids.length===6,"STARTER_FIXTURE");
+    const owned=Object.fromEntries(x.starter_ids.map(id=>[id,1]));kernel.freezeRoster(defs,owned,x.starter_ids,{},6);
+    // Combat validates schedules when creating a run.
+    return freeze({...x,fingerprint:checksum(JSON.stringify(x))});
+  }
+  const hero=(cat,id)=>cat.heroes.find(h=>h.id===id);
+  const stage=(cat,id)=>cat.stages.find(s=>s.id===id);
+  const power=p=>Object.values(p.owned_heroes).reduce((a,b)=>a+b,0);
+  const stageOpen=(cat,p,id)=>{const s=stage(cat,id);return Boolean(s&&power(p)>=s.min_power&&s.requires_heroes.every(h=>Object.hasOwn(p.owned_heroes,h))&&s.requires_stages.every(d=>p.cleared_stage_ids.includes(d)));};
+  function check(s){
+    need(s.schema_version===1&&integer(s.revision)&&s.seq===s.revision&&integer(s.next_run,1),"STATE_HEADER");
+    const p=s.profile;need(p&&integer(p.credits)&&p.owned_heroes&&Array.isArray(p.roster_ids),"PROFILE");
+    need(Object.values(p.owned_heroes).every(v=>integer(v,1,10000))&&p.roster_ids.length===6&&new Set(p.roster_ids).size===6&&p.roster_ids.every(id=>Object.hasOwn(p.owned_heroes,id)),"OWNERSHIP");
+    for(const field of ["cleared_stage_ids","claimed_first_clear_ids","settled_run_ids","processed_ids"]){need(Array.isArray(p[field])&&new Set(p[field]).size===p[field].length,"DUP_"+field);}
+    need(p.claimed_first_clear_ids.every(id=>p.cleared_stage_ids.includes(id)),"FIRST_CLEAR");
+    need(p.processed_ids.length===s.revision,"COMMAND_LEDGER");
+    if(s.active_run){const r=s.active_run;need(typeof r.stage_id==="string"&&r.state.credits===p.credits,"WALLET_MIRROR");combat.check(r.state);need(r.state.roster.every(h=>p.owned_heroes[h.hero_id]===h.level),"FROZEN_OWNERSHIP");need((r.state.status==="terminal")===p.settled_run_ids.includes(r.state.run_id),"RUN_SETTLEMENT");}
+    return true;
+  }
+  function initial(cat,profile_id="local"){
+    need(typeof profile_id==="string"&&/^[A-Za-z0-9_-]{1,32}$/.test(profile_id),"PROFILE_ID");
+    const s={schema_version:1,content_version:cat.version,content_fingerprint:cat.fingerprint,revision:0,seq:0,next_run:1,profile:{profile_id,credits:0,owned_heroes:Object.fromEntries(cat.starter_ids.map(id=>[id,1])),roster_ids:cat.starter_ids.slice().sort(),cleared_stage_ids:[],claimed_first_clear_ids:[],settled_run_ids:[],processed_ids:[]},active_run:null};
+    check(s);return freeze(s);
+  }
+  function command(s,type,payload={},id="profile:"+s.profile.profile_id+":"+(s.seq+1)){return {command_id:id,seq:s.seq+1,expected_revision:s.revision,type,payload};}
+  function reduce(cat,state,cmd){
+    const reject=reason=>({ok:false,reason,state,events:[]});
+    if(!cmd||typeof cmd.command_id!=="string"||cmd.command_id.length<1||cmd.command_id.length>128)return reject("INVALID_COMMAND");
+    if(state.profile.processed_ids.includes(cmd.command_id))return reject("ALREADY_PROCESSED");
+    if(cmd.expected_revision!==state.revision||cmd.seq!==state.seq+1)return reject("STALE_OR_OUT_OF_ORDER");
+    if(state.content_version!==cat.version||state.content_fingerprint!==cat.fingerprint)return reject("CONTENT_MISMATCH_RESTORE_OR_MIGRATE");
+    const s=clone(state),p=s.profile,q=cmd.payload||{},events=[];
+    const emit=(type,payload={})=>events.push({event_id:"profile:"+p.profile_id+":"+cmd.seq+":"+events.length,type,payload:clone(payload)});
+    const lobby=["SetRoster","UnlockHero","UpgradeHero","StartRun"];
+    if(lobby.includes(cmd.type)&&s.active_run)return reject("RUN_ACTIVE");
+    if(cmd.type==="SetRoster"){
+      try{p.roster_ids=kernel.freezeRoster(kernel.catalogFrom(cat.heroes),p.owned_heroes,q.ids,{},6).map(x=>x.hero_id);}catch(e){return reject(String(e.message));}emit("RosterChanged",{ids:p.roster_ids});
+    }else if(cmd.type==="UnlockHero"){
+      const h=hero(cat,q.hero_id);if(!h)return reject("UNKNOWN_HERO");if(Object.hasOwn(p.owned_heroes,h.id))return reject("ALREADY_OWNED");if(!h.requires_stages.every(id=>p.cleared_stage_ids.includes(id)))return reject("LOCKED_HERO");if(p.credits<h.unlock_cost)return reject("INSUFFICIENT_CREDITS");
+      p.credits-=h.unlock_cost;p.owned_heroes[h.id]=1;emit("CreditsDebited",{amount:h.unlock_cost});emit("HeroUnlocked",{hero_id:h.id});
+    }else if(cmd.type==="UpgradeHero"){
+      const h=hero(cat,q.hero_id);if(!h||!Object.hasOwn(p.owned_heroes,q.hero_id))return reject("NOT_OWNED");const level=p.owned_heroes[h.id];if(level>=h.level_cap)return reject("LEVEL_CAP");const cost=h.levels[level-1].upgrade_cost;if(p.credits<cost)return reject("INSUFFICIENT_CREDITS");
+      p.credits-=cost;p.owned_heroes[h.id]++;emit("CreditsDebited",{amount:cost});emit("HeroUpgraded",{hero_id:h.id,level:level+1});
+    }else if(cmd.type==="StartRun"){
+      const def=stage(cat,q.stage_id);if(!stageOpen(cat,p,q.stage_id))return reject("STAGE_LOCKED");if(!integer(q.seed,1,0xffffffff))return reject("INVALID_SEED");
+      const run_id=p.profile_id+"_"+s.next_run++;
+      const scaled=cat.heroes.map(h=>{const l=h.levels[(p.owned_heroes[h.id]||1)-1];return {id:h.id,role:h.role,level_cap:h.level_cap,hp:l.hp,attack:l.attack,period_ticks:h.period_ticks,range:h.range,speed:h.speed};});
+      const r=combat.createRun({run_id,seed:q.seed,heroes:scaled,enemies:cat.enemies,owned:p.owned_heroes,roster_ids:p.roster_ids,waves:def.waves,rules:{...cat.rules,...def.rules,first_clear_bonus:def.first_clear_bonus},credits:p.credits,first_clear:!p.claimed_first_clear_ids.includes(def.id)});
+      s.active_run={stage_id:def.id,state:clone(r.state)};events.push(...r.events);
+    }else if(cmd.type==="AcknowledgeResult"){
+      if(!s.active_run||s.active_run.state.status!=="terminal")return reject("NO_RESULT");
+      const run_id=s.active_run.state.run_id;s.active_run=null;emit("ResultAcknowledged",{run_id});
+    }else if(["RequestSpin","EditSlot","ConfirmSlot","Tick","Pause","Resume","Abandon"].includes(cmd.type)){
+      if(!s.active_run)return reject("NO_RUN");
+      const previous=s.active_run.state;
+      if(q.run_id!==previous.run_id)return reject("WRONG_RUN");
+      const r=combat.dispatch(previous,{...combat.command(previous,cmd.type,cmd.command_id),payload:q});if(!r.ok)return reject(r.reason);
+      const delta=r.state.earned_credits-previous.earned_credits;
+      need(integer(delta)&&r.state.credits===p.credits+delta,"WALLET_DELTA");
+      p.credits+=delta;s.active_run.state=clone(r.state);events.push(...r.events);
+      if(r.state.status==="terminal"){
+        need(!p.settled_run_ids.includes(r.state.run_id),"DUP_RUN_SETTLEMENT");p.settled_run_ids.push(r.state.run_id);
+        if(r.state.terminal_reason==="victory"){
+          const id=s.active_run.stage_id;
+          if(!p.cleared_stage_ids.includes(id))p.cleared_stage_ids.push(id);
+          if(!p.claimed_first_clear_ids.includes(id))p.claimed_first_clear_ids.push(id);
+        }
+      }
+    }else return reject("UNKNOWN_COMMAND");
+    s.revision++;s.seq++;p.processed_ids.push(cmd.command_id);check(s);return freeze({ok:true,state:s,events});
+  }
+  function encode(s){check(s);const payload=JSON.stringify(s);return JSON.stringify({schema_version:1,checksum:checksum(payload),payload});}
+  function decode(raw){
+    if(typeof raw!=="string")throw Error("MISSING_SAVE");
+    let e;try{e=JSON.parse(raw);}catch{throw Error("MALFORMED_SAVE");}
+    need(e&&e.schema_version===1,"UNSUPPORTED_SAVE_SCHEMA");need(typeof e.payload==="string"&&checksum(e.payload)===e.checksum,"CHECKSUM_MISMATCH");
+    const s=JSON.parse(e.payload);check(s);return freeze(s);
+  }
+  function repository(storage){
+    function inspect(name){const raw=storage.read(name);if(raw===null)return {name,raw,state:null,reason:"MISSING"};try{return {name,raw,state:decode(raw)};}catch(e){return {name,raw,state:null,reason:e.message};}}
+    function load(){
+      const p=inspect("primary"),b=inspect("backup");
+      // Never silently downgrade a schema newer than we understand.
+      if(p.reason==="UNSUPPORTED_SAVE_SCHEMA")throw Error("UNSUPPORTED_SAVE_SCHEMA_RESTORE_OR_MIGRATE");
+      if(p.state&&b.state&&b.state.revision>p.state.revision)throw Error("REVISION_CONFLICT");
+      if(p.state)return {state:p.state,recovered:false,warning:null};
+      if(b.state)return {state:b.state,recovered:true,warning:"PRIMARY_INVALID_BACKUP_ROLLBACK"};
+      if(p.raw===null&&b.raw===null)return null;
+      throw Error("NO_VALID_SAVE_RESTORE_OR_MIGRATE");
+    }
+    function save(next,expectedRevision,allowRecovery=false){
+      const current=load();need((current?.state.revision??null)===expectedRevision,"SAVE_REVISION_CONFLICT");
+      need(next.revision===(expectedRevision===null?0:expectedRevision+1),"SAVE_REVISION_STEP");
+      need(!current?.recovered||allowRecovery,"RECOVERY_CONFIRMATION_REQUIRED");
+      const raw=encode(next);decode(raw);
+      if(current&&!current.recovered)storage.replace("backup",encode(current.state));
+      storage.replace("primary",raw);
+      const verified=inspect("primary");need(verified.state&&verified.raw===raw,"SAVE_VERIFY_FAILED");
+      return verified.state;
+    }
+    return {load,save};
+  }
+  function session(cat,repo){
+    let loaded=repo.load(),s=loaded?.state??null,recovery=Boolean(loaded?.recovered),poisoned=false;
+    function begin(profile_id="local"){need(!s,"PROFILE_EXISTS");try{s=repo.save(initial(cat,profile_id),null);return s;}catch(e){poisoned=true;throw e;}}
+    function apply(cmd,confirmRecovery=false){
+      need(s,"NO_PROFILE");need(!poisoned,"RELOAD_REQUIRED");
+      if(recovery&&!confirmRecovery)return {ok:false,reason:"RECOVERY_CONFIRMATION_REQUIRED",state:s,events:[]};
+      const r=reduce(cat,s,cmd);if(!r.ok)return r;
+      try{const committed=repo.save(r.state,s.revision,confirmRecovery);s=committed;recovery=false;return {...r,state:s};}catch(e){poisoned=true;return {ok:false,reason:"STORAGE_ERROR_RELOAD_REQUIRED",detail:e.message,state:s,events:[]};}
+    }
+    // Persist a pause on reopen, before allowing ticks. Recovery requires explicit confirmation.
+    function pauseOnOpen(confirmRecovery=false){if(s?.active_run?.state.status!=="running")return {ok:true,state:s,events:[]};return apply(command(s,"Pause",{run_id:s.active_run.state.run_id}),confirmRecovery);}
+    return {get state(){return s;},get recovered(){return recovery;},get warning(){return recovery?loaded.warning:null;},begin,apply,pauseOnOpen};
+  }
+  return Object.freeze({catalog,initial,command,reduce,check,encode,decode,repository,session,stageOpen,power,checksum});
+}
+const progression=createProgression(kernel,combat);
+
+// Provisional data, not approved balance.
+function fixtureContent(){
+  const make=(id,role,hp,attack,range,speed,period_ticks,unlock_cost,requires_stages=[])=>({id,role,level_cap:5,range,speed,period_ticks,unlock_cost,requires_stages,levels:Array.from({length:5},(_,i)=>({hp:Math.round(hp*(100+8*i)/100),attack:Math.round(attack*(100+8*i)/100),upgrade_cost:i===4?null:[100,118,139,164][i]}))});
+  return {version:"progression_fixture_v1",starter_ids:["capybara_paladin","duck_mage","turtle_guardian"],heroes:[
+    make("capybara_paladin","melee",45,10,35,12,12,0),make("duck_mage","ranged",25,7,220,8,14,0),make("turtle_guardian","tank",80,4,30,8,16,0),
+    make("fox_assassin","melee",30,12,35,18,9,100,["grove"]),make("owl_engineer","ranged",32,6,190,8,15,200,["grove"]),make("hamster_berserker","melee",50,15,40,10,18,250,["grove"])
+  ],enemies:[{id:"mushroom",hp:20,attack:5,period_ticks:16,range:25,speed:9,base_damage:15,kill_energy_milli:100}],rules:{},stages:[
+    {id:"grove",min_power:3,requires_heroes:[],requires_stages:[],first_clear_bonus:25,waves:[{reward:50,spawns:[{enemy_id:"mushroom",at:10},{enemy_id:"mushroom",at:80}]},{reward:100,spawns:[{enemy_id:"mushroom",at:10},{enemy_id:"mushroom",at:30},{enemy_id:"mushroom",at:60}]}]},
+    {id:"grove_deep",min_power:5,requires_heroes:["fox_assassin"],requires_stages:["grove"],first_clear_bonus:50,waves:[{reward:100,spawns:[{enemy_id:"mushroom",at:5},{enemy_id:"mushroom",at:20},{enemy_id:"mushroom",at:35}]}]}
+  ]};
+}
+
+// M4 preview only; no production dependencies.
+function groveContent(base){
+ const x=base();
+ x.version="grove_class_skills_v1"; x.starter_ids=Object.values(classToHero);
+ x.enemies=[
+ {id:"mushroom",hp:24,attack:5,period_ticks:16,range:25,speed:9,base_damage:12,kill_energy_milli:150},
+ {id:"thorn_slime",hp:70,attack:7,period_ticks:24,range:30,speed:5,base_damage:22,kill_energy_milli:300},
+ {id:"spriggan",hp:26,attack:8,period_ticks:10,range:30,speed:16,base_damage:18,kill_energy_milli:200},
+ {id:"mushroom_lord",hp:240,attack:19,period_ticks:24,range:65,speed:4,base_damage:100,kill_energy_milli:0,boss:true,stomp:{radius:95,damage:10,windup:12,period:100,trigger_range:95}}
+ ];
+ const spawn=(...pairs)=>pairs.map(([enemy_id,at])=>({enemy_id,at}));
+ x.stages[0].waves=[
+ {reward:40,spawns:spawn(["mushroom",15],["mushroom",65],["mushroom",110])},
+ {reward:60,spawns:spawn(["thorn_slime",10],["mushroom",50],["spriggan",100])},
+ {reward:80,spawns:spawn(["spriggan",10],["spriggan",40],["thorn_slime",65],["mushroom",105])},
+ {reward:150,spawns:spawn(["mushroom_lord",30],["mushroom",85],["spriggan",140])}
+ ];
+ x.stages[0].first_clear_bonus=25;
+ x.stages[1].waves=[{reward:100,spawns:spawn(["thorn_slime",10],["spriggan",40],["spriggan",70],["thorn_slime",100])},{reward:200,spawns:spawn(["mushroom_lord",20],["thorn_slime",70],["spriggan",110],["spriggan",150])}];
+ return x;
+}
+function createPreview(progression,fixtureContent){
+  const cat=progression.catalog(groveContent(fixtureContent));
+  const heroNames={capybara_paladin:["Капибара","Паладин","🦫","#bd754e"],turtle_guardian:["Черепаха","Защитник","🐢","#6c9867"],duck_mage:["Утка","Маг","🦆","#9373bd"],fox_assassin:["Лиса","Ассасин","🦊","#c87344"],owl_engineer:["Сова","Инженер","🦉","#b9a165"],hamster_berserker:["Хомяк","Берсерк","🐹","#bd694f"]};
+  const stageNames={grove:"Шепчущая роща",grove_deep:"Глубины рощи"};
+  const messages={NO_ENERGY:"Недостаточно энергии",CAPACITY:"Очередь заполнена — дождитесь освобождения места",INVALID_PHASE:"Бой на паузе",RUN_ACTIVE:"Сначала завершите бой",INSUFFICIENT_CREDITS:"Недостаточно монет",LOCKED_HERO:"Сначала пройдите рощу",STAGE_LOCKED:"Территория закрыта",LEVEL_CAP:"Максимальный уровень",STORAGE_ERROR_RELOAD_REQUIRED:"Ошибка сохранения. Перезагрузите страницу.",CONTENT_MISMATCH_RESTORE_OR_MIGRATE:"Версия сохранения несовместима. Требуется миграция.",RECOVERY_CONFIRMATION_REQUIRED:"Подтвердите восстановление резервной копии."};
+  const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const meta=id=>heroNames[id]??["?","?","?","#888"];
+  function createController(storage,seedSource){
+    let session=null, fatal="", notice="", approvedRecovery=false, events=[];
+    try{
+      session=progression.session(cat,progression.repository(storage));
+      if(!session.state)session.begin("browser");
+      if(session.state.content_version!==cat.version||session.state.content_fingerprint!==cat.fingerprint)throw Error("CONTENT_MISMATCH_RESTORE_OR_MIGRATE");
+      if(!session.recovered){const r=session.pauseOnOpen();if(!r.ok)throw Error(r.reason);}
+    }catch(e){fatal=messages[e.message]??"Не удалось открыть сохранение: "+e.message;}
+    const view=()=>({state:session?.state??null,fatal,notice,recovered:Boolean(session?.recovered&&!approvedRecovery),events});
+    function fail(msg){fatal=msg;events=[];return view();}
+    function apply(type,payload={}){
+      events=[];
+      if(fatal||!session?.state)return view();
+      if(session.recovered&&!approvedRecovery){notice=messages.RECOVERY_CONFIRMATION_REQUIRED;return view();}
+      try{
+        const s=session.state;
+        const r=session.apply(progression.command(s,type,payload),approvedRecovery);
+        if(!r.ok){
+          if(r.reason==="STORAGE_ERROR_RELOAD_REQUIRED"||r.reason==="CONTENT_MISMATCH_RESTORE_OR_MIGRATE")return fail(messages[r.reason]??r.reason);
+          if(type!=="Tick")notice=messages[r.reason]??r.reason;
+        }else{events=r.events; if(type!=="Tick")notice="";if(type==="UnlockHero")notice="Герой открыт";if(type==="UpgradeHero")notice="Уровень повышен";if(type==="SetRoster")notice="Состав сохранён";}
+      }catch(e){return fail("Ошибка ядра: "+e.message);}
+      return view();
+    }
+    function runAction(type,payload={}){const id=session?.state?.active_run?.state?.run_id;if(!id)return view();return apply(type,{...payload,run_id:id});}
+    function confirmRecovery(){
+      if(fatal||!session?.recovered)return view();
+      approvedRecovery=true;notice="Резервная копия принята. Последняя операция могла быть потеряна.";
+      if(session.state.active_run?.state.status==="running"){const r=runAction("Pause");if(!r.fatal)notice="Резервная копия принята. Бой приостановлен.";}
+      return view();
+    }
+    function start(id){let seed;try{seed=seedSource();}catch(e){return fail("Генератор seed недоступен: "+e.message);}return apply("StartRun",{stage_id:id,seed});}
+    function tick(){return !fatal&&!view().recovered&&session?.state?.active_run?.state?.status==="running"?runAction("Tick"):view();}
+    function pause(){return session?.state?.active_run?.state?.status==="running"?runAction("Pause"):view();}
+    return {view,apply,start,runAction,tick,pause,confirmRecovery,fail};
+  }
+  function storageAdapter(local,prefix="pocket-beasts-class-skills-v1:"){
+    return {read(name){return local.getItem(prefix+name);},replace(name,value){local.setItem(prefix+name,value);}};
+  }
+  const btn=(action,label,disabled=false,extra="",klass="")=>`<button type="button" class="${klass}" data-action="${action}" ${extra} ${disabled?"disabled":""}>${esc(label)}</button>`;
+  const artwork=(id,kind,fallback)=>Object.hasOwn(heroNames,id)&&["reel","portrait","battle"].includes(kind)?`<img class="pb-art pb-${kind}" src="./preview-assets/heroes/${id}/${kind}.png" alt="" draggable="false" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="pb-fallback" hidden>${fallback}</span>`:`<span class="pb-fallback">${fallback}</span>`;
+  const badge=(id,kind="reel")=>{const [name,role,icon,color]=meta(id);return `<span class="token ${kind==="portrait"?"portrait-token":""}" style="--token:${color}" aria-label="${esc(name+" "+role)}">${artwork(id,kind,icon)}</span>`;};
+  function header(s){return `<header><div class="brand"><span class="sigil">✦</span><div><small>EXPERIMENT • CLASS SKILLS</small><strong>Pocket Beasts</strong></div></div><div class="money"><span>◈</span> <b id="credits">${s.profile.credits}</b></div></header>`;}
+  function nav(screen){return `<nav aria-label="Навигация">${btn("map","Карта",false,"",screen==="map"?"selected":"")}${btn("collection","Коллекция",false,"",screen==="collection"?"selected":"")}</nav>`;}
+  function map(s){
+    const cards=cat.stages.map((d,i)=>{const open=progression.stageOpen(cat,s.profile,d.id),clear=s.profile.cleared_stage_ids.includes(d.id);return `<article class="stage ${i?"deep":""}"><div class="stage-art"><span>${i?"🌙":"🌲"}</span></div><div class="stage-info"><small>${clear?"ПРОЙДЕНО":open?"ДОСТУПНО":"ЗАКРЫТО"}</small><h2>${stageNames[d.id]}</h2><p>${d.waves.length} волн · ${d.waves.reduce((a,w)=>a+w.reward,0)} монет</p>${!open?`<p>Нужно: сила ${d.min_power}${d.requires_heroes.length?", "+d.requires_heroes.map(h=>meta(h)[0]).join(", "):""}${d.requires_stages.length?", пройти рощу":""}</p>`:""}${btn("start",open?"В бой":"Закрыто",!open,`data-id="${d.id}"`,"primary")}</div></article>`;}).join("");
+    return `<section class="screen lobby"><p class="eyebrow">КАРТА МИРА</p><h1>В путь!</h1><div class="roster-strip">${s.profile.roster_ids.map(id=>badge(id)).join("")}<span>Отряд · 6 героев<br><small>Сила коллекции ${progression.power(s.profile)}</small></span></div>${cards}</section>${nav("map")}`;
+  }
+  function collection(s,draft){
+    const p=s.profile,selected=draft??p.roster_ids;
+    const cards=cat.heroes.map(h=>{const level=p.owned_heroes[h.id],owned=Boolean(level),on=selected.includes(h.id),cost=owned?h.levels[level-1].upgrade_cost:h.unlock_cost,gate=h.requires_stages.every(x=>p.cleared_stage_ids.includes(x)),[name,role]=meta(h.id),l=h.levels[(level??1)-1];return `<article class="hero-card ${owned?"":"locked"}"><div class="hero-head">${badge(h.id,"portrait")}<div><h3>${name}</h3><small>${role} · ${owned?"ур. "+level:"закрыт"}</small></div></div><div class="stats"><span>HP ${l.hp}</span><span>ATK ${l.attack}</span></div>${owned?btn("upgrade",cost===null?"Макс. уровень":"Улучшить · "+cost,cost===null||p.credits<cost,`data-id="${h.id}"`):btn("unlock",gate?"Открыть · "+cost:"После рощи",!gate||p.credits<cost,`data-id="${h.id}"`)}${owned?btn("pick",on?"✓ В отряде":"В отряд",!on&&selected.length>=6,`data-id="${h.id}"`,on?"selected":""):""}</article>`;}).join("");
+    const changed=JSON.stringify(selected.slice().sort())!==JSON.stringify(p.roster_ids.slice().sort());
+    return `<section class="screen lobby"><p class="eyebrow">КОЛЛЕКЦИЯ</p><h1>Твои звери</h1><div class="roster-editor"><div class="roster-strip">${selected.map(id=>badge(id)).join("")}<span>${selected.length}/6 в составе</span></div><p>Уберите героя, затем добавьте другого. Слот использует только сохранённый состав.</p>${btn("save-roster","Сохранить состав",selected.length!==6||!changed,"","primary")}</div><div class="hero-grid">${cards}</div></section>${nav("collection")}`;
+  }
+  function battleShell(s){return `<section class="screen battle"><div class="battle-title"><div><p class="eyebrow">ПОЛЕ БОЯ</p><h2>${stageNames[s.active_run.stage_id]}</h2></div><button type="button" id="pause" data-action="pause">Пауза</button></div><div class="battle-stats"><span id="wave"></span><span id="base-label"></span></div><div class="meter"><i id="base-bar"></i></div><div id="boss-hud" class="boss-hud" hidden><div><strong>Giant Mushroom Lord</strong><span id="boss-health"></span></div><div class="meter"><i id="boss-bar"></i></div></div><div class="arena" id="arena" aria-label="Поле боя"></div><div class="arena-caption"><span id="army"></span><span id="queue"></span></div><section class="altar"><div class="altar-head"><small>АЛТАРЬ ПРИЗЫВА</small><span id="energy"></span></div><div id="board" class="board"></div><div id="slot-skills"></div><p id="spin-note" class="spin-note" aria-live="polite"></p><button type="button" id="summon" class="primary summon" data-action="spin">ОБНОВИТЬ РУНЫ · 1 ⚡</button><small id="blocked" class="blocked"></small></section><button type="button" class="subtle" data-action="abandon">Завершить забег</button></section>`;}
+  const enemyNames={mushroom:"Гриб-прислужник",thorn_slime:"Терновый слизень",spriggan:"Лесной спригган",mushroom_lord:"Giant Mushroom Lord"};
+  const enemyIcons={mushroom:"🍄",thorn_slime:"🟢",spriggan:"🌿",mushroom_lord:"🍄"};
+  function arena(r){
+    const warning=r.units.filter(u=>u.stomp&&u.stomp_due_tick!==null).map(u=>`<div class="stomp-zone" style="left:${8+(u.stomp_center-u.stomp.radius)/r.rules.arena_length*84}%;width:${2*u.stomp.radius/r.rules.arena_length*84}%" aria-label="Зона удара босса"></div>`).join("");
+    const units=r.units.map(u=>{const enemy=u.team==="enemy",id=u.definition_id,icon=enemy?(enemyIcons[id]??"🍄"):meta(id)[2],left=8+u.x/r.rules.arena_length*84,top=40+(u.instance_id%4)*13+(enemy?0:5),hp=100*u.hp/u.max_hp;return `<div class="unit ${enemy?"foe "+id:""}" style="left:${left}%;top:${top}%" title="${esc(enemy?(enemyNames[id]??id):meta(id)[0])} HP ${u.hp}/${u.max_hp}"><div class="unit-hp"><i style="width:${hp}%"></i></div><span class="unit-art">${enemy?`<img class="pb-art pb-enemy" src="./grove-assets/enemies/${id}.svg" alt="" draggable="false" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="pb-fallback" hidden>${icon}</span>`:artwork(id,"battle",icon)}</span></div>`;}).join("");
+    return `<div class="forest-layer"></div><div class="trail"></div><div class="base" title="База">🏰</div>${warning}${units}${r.status==="paused"?'<div class="pause-overlay">Пауза</div>':""}`;
+  }
+  const classLabels={warrior:"Воин",archer:"Лучник",cavalry:"Конница",mage:"Маг",spearman:"Копейщик",healer:"Лекарь"};
+  const classIcons={warrior:"⚔",archer:"➶",cavalry:"♞",mage:"✦",spearman:"↑",healer:"✚"};
+  function board(r){
+    const p=r.class_slot.pending,b=p?.board??r.last_spin?.board??Array(9).fill(null),lines=p?classSlots.matches(b):r.last_spin?.paylines??[],matched=new Set(lines.flatMap(x=>x.cells));
+    return b.map((id,i)=>`<button type="button" class="cell ${matched.has(i)?"matched":""}" data-action="cell" data-id="${i}" ${p&&r.status==="running"?"":"disabled"}><span style="font-size:25px">${id?classIcons[id]:"·"}</span><small style="font-size:10px">${id?classLabels[id]:""}</small></button>`).join("");
+  }
+  function result(s){const r=s.active_run.state,won=r.terminal_reason==="victory",why={victory:"Все волны пройдены",base_destroyed:"База разрушена",boss_escaped:"Босс прорвался к базе",timeout:"Время волны истекло",abandoned:"Забег завершён игроком"};return `<section class="screen result"><div class="result-emblem">${won?"✦":"◇"}</div><p class="eyebrow">${stageNames[s.active_run.stage_id]}</p><h1>${won?"Победа!":"Забег завершён"}</h1><p>${esc(why[r.terminal_reason]??r.terminal_reason)}</p><div class="reward"><small>ЗАРАБОТАНО</small><strong>◈ ${r.earned_credits}</strong><small>Уже зачислено в кошелёк</small></div><div class="result-stats"><span>Прокруток <b>${r.metrics.spins}</b></span><span>Призывов <b>${r.metrics.summons}</b></span><span>Побеждено <b>${r.metrics.kills}</b></span></div>${r.metrics.expired?`<p>${r.metrics.expired} ожидающих призывов истекли.</p>`:""}${btn("ack","В коллекцию",false,"","primary")}</section>`;}
+  function mount(doc,win){
+    const app=doc.getElementById("app");
+    let ctrl;
+    try{ctrl=createController(storageAdapter(win.localStorage),()=>{let n=0;do{n=win.crypto.getRandomValues(new Uint32Array(1))[0];}while(n===0);return n;});}
+    catch(e){app.textContent="Локальное хранилище недоступно: "+e.message;return null;}
+    let screen="map",draft=null,mode="",lastSpin=null,noticeTimer=0,chosenSkill="center_swap";
+    const el=id=>doc.getElementById(id);
+    function render(force=false){
+      const v=ctrl.view(),s=v.state;
+      if(v.fatal||!s){if(mode!=="fatal"){app.innerHTML=`<section class="screen result"><h1>Ошибка</h1><p>${esc(v.fatal||"Нет профиля")}</p><button data-action="reload">Перезагрузить</button></section>`;mode="fatal";}return;}
+      if(v.recovered){if(mode!=="recovery"){app.innerHTML=`<section class="screen result"><h1>Восстановление</h1><p>Основное сохранение повреждено. Доступна предыдущая ревизия ${s.revision}. Последняя операция может быть потеряна.</p>${btn("recover","Принять резервную копию",false,"","primary")}</section>`;mode="recovery";}return;}
+      const r=s.active_run?.state, next=r?(r.status==="terminal"?"result":"battle"):screen;
+      if(force||mode!==next){mode=next;lastSpin=null;app.innerHTML=header(s)+(next==="battle"?battleShell(s):next==="result"?result(s):next==="collection"?collection(s,draft):map(s))+'<div id="notice" class="notice" role="status"></div>';}
+      if(el("credits"))el("credits").textContent=s.profile.credits;
+      if(next==="battle"){
+        el("wave").textContent="Волна "+(r.wave_index+1)+" / "+r.waves.length;
+        el("base-label").textContent="База "+r.base_hp+" / "+r.rules.base_hp;
+        el("base-bar").style.width=(100*r.base_hp/r.rules.base_hp)+"%";
+        const boss=r.units.find(u=>u.definition_id==="mushroom_lord"&&u.team==="enemy");
+        el("boss-hud").hidden=!boss;
+        if(boss){el("boss-health").textContent=(boss.stomp_due_tick!==null?"Удар! · ":"")+boss.hp+" / "+boss.max_hp;el("boss-bar").style.width=(100*boss.hp/boss.max_hp)+"%";}
+        el("arena").innerHTML=arena(r);
+        el("army").textContent="Отряд "+r.units.filter(u=>u.team==="hero").length+"/"+r.rules.capacity;
+        el("queue").textContent="Очередь "+r.spawn_queue.length+"/"+r.rules.queue_capacity;
+        el("energy").textContent="⚡ "+(r.energy_milli/1000).toFixed(1)+" / "+r.rules.energy_cap_milli/1000;
+        const pending=r.class_slot.pending,spinId=r.class_slot.revision+":"+r.status+":"+chosenSkill;
+        if(lastSpin!==spinId){el("board").innerHTML=board(r);el("spin-note").textContent=pending?"Выберите навык и клетку · бой ждёт решения":r.last_spin?r.last_spin.paylines.length+" призывов":"Обновите руны";lastSpin=spinId;
+          const names={center_swap:"Обмен",rotate_row:"Сдвиг ряда",lock_cell:"Фиксация"};
+          el("slot-skills").innerHTML=pending?Object.keys(names).map(id=>btn("skill",names[id]+" · "+r.class_slot.charges[id],!r.class_slot.charges[id]||r.status!=="running",`data-id="${id}"`,chosenSkill===id?"selected":"")).join(""):"";
+        }
+        const blocked=r.status!=="running"?"Бой на паузе":!pending&&r.energy_milli<r.rules.spin_cost_milli?"Энергия восстанавливается":!pending&&r.rules.queue_capacity-r.spawn_queue.length<6?"Очередь заполнена":"";
+        el("summon").disabled=Boolean(blocked);el("summon").textContent=pending?"ПОДТВЕРДИТЬ ПРИЗЫВ":"ОБНОВИТЬ РУНЫ · 1 ⚡";el("blocked").textContent=blocked||"Три одинаковые руны по горизонтали или вертикали";
+        el("pause").textContent=r.status==="paused"?"Продолжить":"Пауза";
+      }
+      if(el("notice")&&v.notice){el("notice").textContent=v.notice;el("notice").classList.add("show");if(force){win.clearTimeout(noticeTimer);noticeTimer=win.setTimeout(()=>{el("notice")?.classList.remove("show");},2500);}}
+    }
+    app.addEventListener("click",e=>{
+      const b=e.target.closest("button[data-action]");if(!b||b.disabled)return;
+      const act=b.dataset.action,id=b.dataset.id,v=ctrl.view(),s=v.state;
+      if(act==="reload"){win.location.reload();return;}
+      if(act==="recover"){ctrl.confirmRecovery();render(true);return;}
+      if(v.fatal||v.recovered||!s)return;
+      if(act==="map"||act==="collection"){screen=act;draft=null;render(true);return;}
+      if(act==="start")ctrl.start(id);
+      else if(act==="spin")ctrl.runAction(s.active_run.state.class_slot.pending?"ConfirmSlot":"RequestSpin");
+      else if(act==="skill")chosenSkill=id;
+      else if(act==="cell"){const cell=Number(id);ctrl.runAction("EditSlot",{action:chosenSkill==="rotate_row"?{skill:chosenSkill,row:Math.floor(cell/3),direction:1}:{skill:chosenSkill,cell}});}
+      else if(act==="pause")ctrl.runAction(s.active_run.state.status==="paused"?"Resume":"Pause");
+      else if(act==="abandon"){if(!win.confirm("Завершить забег? Уже полученные награды сохранятся."))return;ctrl.runAction("Abandon");}
+      else if(act==="ack"){ctrl.apply("AcknowledgeResult");screen="collection";draft=null;}
+      else if(act==="unlock")ctrl.apply("UnlockHero",{hero_id:id});
+      else if(act==="upgrade")ctrl.apply("UpgradeHero",{hero_id:id});
+      else if(act==="pick"){draft=(draft??s.profile.roster_ids).slice();if(draft.includes(id))draft=draft.filter(x=>x!==id);else if(draft.length<6&&Object.hasOwn(s.profile.owned_heroes,id))draft.push(id);}
+      else if(act==="save-roster"){const r=ctrl.apply("SetRoster",{ids:draft});if(!r.fatal&&r.events.some(e=>e.type==="RosterChanged"))draft=null;}
+      render(true);
+    });
+    doc.addEventListener("visibilitychange",()=>{if(doc.hidden){ctrl.pause();render(true);}});
+    win.addEventListener("pagehide",()=>ctrl.pause());
+    win.addEventListener("storage",e=>{if(e.key===null||e.key.startsWith("pocket-beasts-class-skills-v1:")){ctrl.fail("Сохранение изменено в другой вкладке. Закройте её и перезагрузите эту страницу.");render(true);}});
+    const timer=win.setInterval(()=>{if(doc.hidden)return;const before=ctrl.view();if(!before.fatal&&!before.recovered&&before.state?.active_run?.state?.status==="running"&&!before.state.active_run.state.class_slot.pending){ctrl.tick();render();}},50);
+    render(true);return {controller:ctrl,stop:()=>win.clearInterval(timer)};
+  }
+  return {cat,createController,storageAdapter,map,collection,battleShell,arena,board,result,mount};
+}
+{createPreview};
+
+createPreview(progression,fixtureContent).mount(document,window);
+</script></body></html>
